@@ -79,8 +79,8 @@ app.post("/register", async (req, res) => {
         
         if (pass.length < 8) return res.json({ otvet: "miniPass" })
         
-        const valid = await validate(gmail)
-        if (!valid.valid) return res.json({ otvet: "notFoundPost" })
+        //const valid = await validate(gmail)
+        //if (!valid.valid) return res.json({ otvet: "notFoundPost" })
         
         const hash = bcrypt.hashSync(pass, 10)
         const reg = await pool.query(
